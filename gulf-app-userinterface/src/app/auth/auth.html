@@ -1,0 +1,57 @@
+<div class="container" [class.right-panel-active]="isSignUpMode">
+  <!-- Signup Form -->
+  <div class="form-container signup-container">
+    <form (submit)="onRegister(); $event.preventDefault()">
+      <h1>Create Account</h1>
+      <!-- <div class="social-container">
+        <a href="#" class="social"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social"><i class="fab fa-google-plus-g"></i></a>
+        <a href="#" class="social"><i class="fab fa-linkedin-in"></i></a>
+      </div> -->
+      <span>or use your email for registration</span>
+      <input type="text" placeholder="Name" [(ngModel)]="name" name="name">
+      <input type="email" placeholder="Email" [(ngModel)]="email" name="email">
+      <input type="name" placeholder="Username" [(ngModel)]="username" name="username">
+      <input type="password" placeholder="Password" [(ngModel)]="password" name="password">
+      <p *ngIf="errorMessage && isSignUpMode" class="text-danger small">{{ errorMessage }}</p>
+      <button type="submit" [disabled]="loading">{{ loading ? 'Signing up...' : 'Sign Up' }}</button>
+    </form>
+  </div>
+
+  <!-- Login Form -->
+  <div class="form-container login-container"
+    style="border-top: 2px whitesmoke; border-radius: 0px 0px 10px 10px; border-bottom:2px whitesmoke; border-left: 2 px whitesmoke;">
+    <form (submit)="onLogin(); $event.preventDefault()">
+      <h1>Login</h1>
+      <!-- <div class="social-container">
+        <a href="#" class="social"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social"><i class="fab fa-google-plus-g"></i></a>
+        <a href="#" class="social"><i class="fab fa-linkedin-in"></i></a>
+      </div> -->
+      <span>or use your account</span>
+      <input type="email" placeholder="Email" [(ngModel)]="email" name="emailLogin">
+      <input type="password" placeholder="Password" [(ngModel)]="password" name="passwordLogin">
+      <a href="#">Forgot your password?</a>
+      <p *ngIf="errorMessage && !isSignUpMode" class="text-danger small">{{ errorMessage }}</p>
+      <button type="submit" [disabled]="loading">{{ loading ? 'Logging in...' : 'Login' }}</button>
+    </form>
+  </div>
+
+  <!-- Overlay Animation -->
+  <div class="overlay-container">
+    <div class="overlay">
+      <div class="overlay-panel overlay-left"
+        style="border-top: 2px whitesmoke; border-radius: 0px 0px 10px 10px; border-bottom:2px whitesmoke; border-left: 2 px whitesmoke;">
+        <h1 class="greenPanel">Welcome Back!</h1>
+        <p>To stay connected, please login with your personal info</p>
+        <button class="ghost" id="login" (click)="toggleMode(false)">Login</button>
+      </div>
+      <div class="overlay-panel overlay-right"
+        style="border-top: 2px whitesmoke; border-radius: 0px 0px 10px 10px; border-bottom:2px whitesmoke; border-left: 2 px solid whitesmoke;">
+        <h1 class="greenPanel">Hello Friend!</h1>
+        <p>Enter your details and start your journey with us</p>
+        <button class="ghost" id="signup" (click)="toggleMode(true)">Sign Up</button>
+      </div>
+    </div>
+  </div>
+</div>

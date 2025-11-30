@@ -1,0 +1,83 @@
+<nav class="app-sidebar d-flex flex-column py-3">
+
+  <ul class="nav flex-column flex-grow-1">
+
+    <!-- Dashboard -->
+    <li>
+      <a [routerLink]="['/dashboard']" routerLinkActive="active" class="nav-link">
+        <i class="bi bi-grid-1x2"></i>
+        <span>Dashboard</span>
+      </a>
+    </li>
+
+    <!-- PLAYER SECTION -->
+    <ng-container *ngIf="role !== 'Admin'">
+      <div class="sidebar-heading mt-3">Play</div>
+      <li>
+        <a [routerLink]="['/start-round']" routerLinkActive="active" class="nav-link">
+          <i class="bi bi-play-circle"></i>
+          <span>Start New Round</span>
+        </a>
+      </li>
+      <li>
+        <a [routerLink]="['/scorecard']" routerLinkActive="active" class="nav-link">
+          <i class="bi bi-card-checklist"></i>
+          <span>Active Round</span>
+        </a>
+      </li>
+
+      <div class="sidebar-heading mt-3">Scorecards</div>
+      <!-- <li>
+        <a [routerLink]="['/dashboard']" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"
+          class="nav-link">
+          <i class="bi bi-journal-text"></i>
+          <span>My Scorecards</span>
+        </a>
+      </li> -->
+      <!-- <li>
+        <a [routerLink]="['/dashboard']" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"
+          class="nav-link">
+          <i class="bi bi-bar-chart"></i>
+          <span>Performance Stats</span>
+        </a>
+      </li> -->
+    </ng-container>
+
+    <!-- ADMIN SECTION -->
+    <ng-container *ngIf="role === 'Admin'">
+      <div class="sidebar-heading">Management</div>
+
+      <li>
+        <a [routerLink]="['/admin/courses']" routerLinkActive="active" class="nav-link">
+          <i class="bi bi-flag"></i>
+          <span>Courses</span>
+        </a>
+      </li>
+
+      <li>
+        <a [routerLink]="['/admin/tee-boxes']" routerLinkActive="active" class="nav-link">
+          <i class="bi bi-layers"></i>
+          <span>Tee Boxes</span>
+        </a>
+      </li>
+
+      <li>
+        <a [routerLink]="['/admin/score-setup']" routerLinkActive="active" class="nav-link">
+          <i class="bi bi-clipboard-data"></i>
+          <span>Scorecard Setup</span>
+        </a>
+      </li>
+
+    </ng-container>
+
+  </ul>
+
+  <!-- Logout -->
+  <div class="nav-item-logout px-2">
+    <a (click)="logout()" class="nav-link cursor-pointer">
+      <i class="bi bi-box-arrow-right"></i>
+      <span>Sign Out</span>
+    </a>
+  </div>
+
+</nav>

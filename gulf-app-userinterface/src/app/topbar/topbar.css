@@ -1,0 +1,64 @@
+/* Topbar Styles */
+.app-topbar .brand-logo {
+  height: 80px;
+  width: auto;
+  margin-right: 12px;
+  margin-top: 3px;
+}
+
+.brand-text {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1e293b;
+  /* Slate 800 */
+  letter-spacing: -0.025em;
+}
+
+/* Profile Dropdown */
+.profile-btn {
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+  color: var(--topbar-text);
+}
+
+.profile-btn:hover,
+.profile-btn[aria-expanded="true"] {
+  background-color: #f1f5f9;
+  /* Slate 100 */
+  color: #0f172a;
+}
+
+.dropdown-menu {
+  margin-top: 8px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  border-radius: 8px;
+  padding: 6px;
+  min-width: 200px;
+}
+
+.dropdown-item {
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dropdown-item:hover {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+.dropdown-item.text-danger:hover {
+  background-color: #fef2f2;
+  color: #ef4444;
+}
+
+.dropdown-divider {
+  margin: 6px 0;
+  border-color: #e2e8f0;
+}

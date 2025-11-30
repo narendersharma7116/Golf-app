@@ -1,0 +1,77 @@
+/* App-wide branding styles for a clean, professional look */
+
+:root {
+    --topbar-height: 64px;
+    --sidebar-width: 260px;
+
+    /* Colors */
+    --brand-accent: #10b981;
+    /* Emerald Green */
+    --brand-accent-hover: #059669;
+
+    /* Sidebar Theme (Dark Slate) */
+    --sidebar-bg: #1e293b;
+    --sidebar-text: #cbd5e1;
+    --sidebar-text-hover: #ffffff;
+    --sidebar-item-hover-bg: rgba(255, 255, 255, 0.1);
+    --sidebar-item-active-bg: var(--brand-accent);
+    --sidebar-item-active-text: #ffffff;
+
+    /* Topbar Theme (Clean White) */
+    --topbar-bg: #ffffff;
+    --topbar-text: #334155;
+    --topbar-border: #e2e8f0;
+
+    /* General */
+    --surface: #f8f9fa;
+    --body-bg: #f1f5f9;
+}
+
+body {
+    background-color: var(--body-bg);
+    color: #334155;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Topbar (fixed) */
+.app-topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--topbar-height);
+    background: var(--topbar-bg);
+    color: var(--topbar-text);
+    border-bottom: 1px solid var(--topbar-border);
+    z-index: 1060;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* Sidebar */
+.app-sidebar {
+    position: fixed;
+    top: var(--topbar-height);
+    left: 0;
+    bottom: 0;
+    width: var(--sidebar-width);
+    background: var(--sidebar-bg);
+    color: var(--sidebar-text);
+    z-index: 1020;
+    overflow-y: auto;
+    transition: width 0.3s ease;
+}
+
+/* Layout Wrapper */
+.layout-wrapper {
+    padding-top: var(--topbar-height);
+    margin-left: var(--sidebar-width);
+    min-height: 100vh;
+    transition: margin-left 0.3s ease;
+}
+
+/* Utilities */
+.no-decoration {
+    text-decoration: none !important;
+}

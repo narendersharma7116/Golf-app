@@ -1,0 +1,70 @@
+/* Sidebar Links */
+.app-sidebar .nav-link {
+  color: var(--sidebar-text);
+  background: transparent;
+  transition: all 0.2s ease;
+  border-radius: 6px;
+  padding: 10px 16px;
+  margin: 4px 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+/* Icons */
+.app-sidebar .nav-link i {
+  font-size: 1.1rem;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+
+/* Hover State */
+.app-sidebar .nav-link:hover {
+  color: var(--sidebar-text-hover);
+  background-color: var(--sidebar-item-hover-bg);
+}
+
+.app-sidebar .nav-link:hover i {
+  opacity: 1;
+}
+
+/* Active State */
+.app-sidebar .nav-link.active {
+  color: var(--sidebar-item-active-text);
+  background-color: var(--sidebar-item-active-bg);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.app-sidebar .nav-link.active i {
+  opacity: 1;
+}
+
+/* Section Headers (if needed) */
+.sidebar-heading {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+  /* Slate 500 */
+  margin: 24px 16px 8px;
+  font-weight: 700;
+}
+
+/* Logout Button Special Styling */
+.nav-item-logout {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-item-logout .nav-link {
+  color: #f87171;
+  /* Red 400 */
+}
+
+.nav-item-logout .nav-link:hover {
+  background-color: rgba(239, 68, 68, 0.1);
+  color: #fca5a5;
+}

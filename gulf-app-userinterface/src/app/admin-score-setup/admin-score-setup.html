@@ -1,0 +1,186 @@
+<div class="container-fluid px-4 py-5">
+
+  <!-- Header Section -->
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-5 gap-3">
+    <div>
+      <h2 class="fw-bold text-dark mb-1">Player Records</h2>
+      <p class="text-muted mb-0">Manage player scorecards and course setups.</p>
+    </div>
+
+    <!-- Search & Actions -->
+    <div class="d-flex gap-3">
+      <div class="input-group shadow-sm" style="min-width: 280px;">
+        <span class="input-group-text bg-white border-end-0 ps-3">
+          <i class="bi bi-search text-muted"></i>
+        </span>
+        <input type="text" class="form-control border-start-0 ps-0" placeholder="Search players..." aria-label="Search">
+      </div>
+      <!-- <button class="btn btn-primary shadow-sm" (click)="openCourseSetup()">
+        <i class="bi bi-gear-fill me-2"></i> Course Setup
+      </button> -->
+    </div>
+  </div>
+
+  <!-- Players Card -->
+  <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+    <div class="card-header bg-white border-0 py-3 px-4">
+      <h5 class="fw-bold mb-0">Registered Players</h5>
+    </div>
+
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="bg-light text-muted text-uppercase small fw-bold">
+            <tr>
+              <th class="ps-4 py-3" style="width: 60px;">#</th>
+              <th class="py-3">Player Info</th>
+              <th class="py-3">Role</th>
+              <th class="pe-4 py-3 text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (user of users; track user.id; let i = $index) {
+            <tr>
+              <td class="ps-4 text-muted fw-medium">{{ i + 1 }}</td>
+              <td>
+                <div class="d-flex align-items-center">
+                  <div
+                    class="bg-light rounded-circle p-2 me-3 text-center d-flex align-items-center justify-content-center"
+                    style="width: 40px; height: 40px;">
+                    <span class="fw-bold text-primary">{{ user.username.charAt(0).toUpperCase() }}</span>
+                  </div>
+                  <div>
+                    <h6 class="fw-bold text-dark mb-0">{{ user.username }}</h6>
+                    <small class="text-muted">{{ user.email }}</small>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span class="badge rounded-pill px-3 py-2"
+                  [ngClass]="user.role === 'Admin' ? 'bg-primary-subtle text-primary' : 'bg-secondary-subtle text-secondary'">
+                  {{ user.role }}
+                </span>
+              </td>
+              <td class="pe-4 text-end">
+                <button class="btn btn-outline-primary btn-sm me-2" (click)="openSetupModal(user)"
+                  title="Edit Scorecard">
+                  <i class="bi bi-pencil-square me-1"></i> Edit
+                </button>
+                <button class="btn btn-outline-danger btn-sm" (click)="deleteUser(user.id)" title="Delete Player">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </td>
+            </tr>
+            } @empty {
+            <tr>
+              <td colspan="4" class="text-center py-5 text-muted">
+                <div class="d-flex flex-column align-items-center">
+                  <i class="bi bi-people fs-1 mb-2 opacity-50"></i>
+                  <p class="mb-0">No players found.</p>
+                </div>
+              </td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card-footer bg-white border-0 py-3 px-4">
+      <small class="text-muted">Total Players: {{ users.length }}</small>
+    </div>
+  </div>
+
+  <!-- Setup Modal -->
+  <div class="modal fade" id="setupModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 shadow-lg rounded-4">
+
+        <!-- Modal Header -->
+        <div class="modal-header border-bottom-0 pb-0 px-4 pt-4">
+          <div>
+            <h5 class="modal-title fw-bold text-dark mb-1">
+              {{ selectedUser ? 'Edit Player Scorecard' : 'Course Setup' }}
+            </h5>
+            <p class="text-muted small mb-0" *ngIf="selectedUser">
+              Adjusting settings for <span class="fw-bold text-primary">{{ selectedUser.username }}</span>
+            </p>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="modal-body px-4 py-4">
+          @if (loading) {
+          <div class="d-flex flex-column align-items-center justify-content-center py-5">
+            <div class="spinner-border text-primary mb-3" role="status"></div>
+            <p class="text-muted mb-0">Loading scorecard data...</p>
+          </div>
+          } @else if (scorecards.length > 0) {
+          <div class="card border-0 bg-light rounded-3">
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-borderless align-middle text-center mb-0">
+                  <thead class="border-bottom">
+                    <tr class="text-uppercase small text-muted fw-bold">
+                      <th class="py-3">Hole</th>
+                      <th class="py-3" style="width: 100px;">Par</th>
+                      <th class="py-3" style="width: 100px;">HCP</th>
+                      <th class="py-3" style="width: 120px;">Yards</th>
+                      @if (selectedUser) {
+                      <th class="py-3" style="width: 100px;">Score</th>
+                      <th class="py-3" style="width: 100px;">Net</th>
+                      }
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (s of scorecards; track s.holeNumber) {
+                    <tr class="border-bottom border-light-subtle bg-white">
+                      <td class="fw-bold text-secondary">{{ s.holeNumber }}</td>
+                      <td class="p-2">
+                        <input type="number" class="form-control form-control-sm text-center border-0 bg-light fw-bold"
+                          [(ngModel)]="s.par" min="3" max="5">
+                      </td>
+                      <td class="p-2">
+                        <input type="number" class="form-control form-control-sm text-center border-0 bg-light"
+                          [(ngModel)]="s.handicap" min="1" max="18">
+                      </td>
+                      <td class="p-2">
+                        <input type="number" class="form-control form-control-sm text-center border-0 bg-light"
+                          [(ngModel)]="s.yards" min="1">
+                      </td>
+                      @if (selectedUser) {
+                      <td class="p-2">
+                        <input type="number"
+                          class="form-control form-control-sm text-center border-0 bg-light fw-bold text-primary"
+                          [(ngModel)]="s.score" min="0">
+                      </td>
+                      <td class="fw-bold text-dark">{{ s.netScore ?? '-' }}</td>
+                      }
+                    </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          } @else {
+          <div class="text-center py-5">
+            <i class="bi bi-exclamation-circle fs-1 text-muted mb-3 d-block"></i>
+            <p class="text-muted mb-0">No scorecard data available.</p>
+          </div>
+          }
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="modal-footer border-top-0 px-4 pb-4">
+          <button type="button" class="btn btn-light px-4 fw-medium" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary px-4 fw-medium shadow-sm" (click)="saveSetup()"
+            [disabled]="loading">
+            <i class="bi bi-check-lg me-2"></i> Save Changes
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

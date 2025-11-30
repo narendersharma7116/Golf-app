@@ -1,0 +1,12 @@
+.card {
+  border-radius: 12px;
+}
+
+.table input,
+.table select {
+  border-radius: 6px !important;
+}
+
+.btn {
+  border-radius: 8px;
+}

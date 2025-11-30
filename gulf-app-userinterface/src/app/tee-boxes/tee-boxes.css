@@ -1,0 +1,8 @@
+.container h3 { font-weight: 600; }
+
+.table td, .table th {
+  vertical-align: middle;
+}
+
+.modal .form-label.small { font-size: 0.82rem; color: #666; }
+.btn { border-radius: 8px; }
